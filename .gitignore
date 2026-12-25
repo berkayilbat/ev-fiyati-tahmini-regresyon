@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+env/
+
+# Ortam değişkenleri ve gizli anahtarlar (Proje kuralı gereği asla paylaşılmaz)
+.env
+.env.*
+
+# Jupyter Notebook geçici dosyaları
+.ipynb_checkpoints/
+
+# İşletim sistemi ve IDE dosyaları
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
