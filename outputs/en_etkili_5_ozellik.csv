@@ -1,0 +1,6 @@
+﻿Sira,Ozellik,Aciklama,Onem_Skoru,Yuzde (%)
+1,MedInc,Medyan Gelir (MedInc),0.525,52.5
+2,AveOccup,Hane Başına Kişi Sayısı (AveOccup),0.1384,13.84
+3,Latitude,Enlem / Kuzey-Güney Konumu (Latitude),0.089,8.9
+4,Longitude,Boylam / Doğu-Batı Konumu (Longitude),0.0885,8.85
+5,HouseAge,Bina Yaşı (HouseAge),0.0546,5.46

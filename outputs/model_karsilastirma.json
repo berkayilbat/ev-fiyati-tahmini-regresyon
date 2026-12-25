@@ -1,0 +1,95 @@
+{
+  "veri_seti": "California Housing (scikit-learn)",
+  "parametreler": {
+    "test_orani": 0.2,
+    "random_state": 42,
+    "ridge_alpha": 1.0,
+    "rf_agac_sayisi": 100,
+    "rf_max_derinlik": null
+  },
+  "veri_ozeti": {
+    "toplam_ornek": 20640,
+    "ozellik_sayisi": 8,
+    "eksik_deger_sayisi": 0,
+    "ozellik_adlari": [
+      "MedInc",
+      "HouseAge",
+      "AveRooms",
+      "AveBedrms",
+      "Population",
+      "AveOccup",
+      "Latitude",
+      "Longitude"
+    ],
+    "hedef_ortalama_100k": 2.0686,
+    "hedef_min_100k": 0.15,
+    "hedef_max_100k": 5.0,
+    "egitim_ornek": 16512,
+    "test_ornek": 4128,
+    "test_orani": 0.2
+  },
+  "en_iyi_model": "Random Forest",
+  "model_sonuclari": [
+    {
+      "Model": "Random Forest",
+      "MAE (100K $)": 0.3277,
+      "RMSE (100K $)": 0.506,
+      "MAE ($)": 32773.11,
+      "RMSE ($)": 50598.6,
+      "R2": 0.8046
+    },
+    {
+      "Model": "Ridge Regression",
+      "MAE (100K $)": 0.5332,
+      "RMSE (100K $)": 0.7456,
+      "MAE ($)": 53319.31,
+      "RMSE ($)": 74555.67,
+      "R2": 0.5758
+    },
+    {
+      "Model": "Linear Regression",
+      "MAE (100K $)": 0.5332,
+      "RMSE (100K $)": 0.7456,
+      "MAE ($)": 53320.01,
+      "RMSE ($)": 74558.14,
+      "R2": 0.5758
+    }
+  ],
+  "en_etkili_5_ozellik": [
+    {
+      "Sira": 1,
+      "Ozellik": "MedInc",
+      "Aciklama": "Medyan Gelir (MedInc)",
+      "Onem_Skoru": 0.525,
+      "Yuzde (%)": 52.5
+    },
+    {
+      "Sira": 2,
+      "Ozellik": "AveOccup",
+      "Aciklama": "Hane Başına Kişi Sayısı (AveOccup)",
+      "Onem_Skoru": 0.1384,
+      "Yuzde (%)": 13.84
+    },
+    {
+      "Sira": 3,
+      "Ozellik": "Latitude",
+      "Aciklama": "Enlem / Kuzey-Güney Konumu (Latitude)",
+      "Onem_Skoru": 0.089,
+      "Yuzde (%)": 8.9
+    },
+    {
+      "Sira": 4,
+      "Ozellik": "Longitude",
+      "Aciklama": "Boylam / Doğu-Batı Konumu (Longitude)",
+      "Onem_Skoru": 0.0885,
+      "Yuzde (%)": 8.85
+    },
+    {
+      "Sira": 5,
+      "Ozellik": "HouseAge",
+      "Aciklama": "Bina Yaşı (HouseAge)",
+      "Onem_Skoru": 0.0546,
+      "Yuzde (%)": 5.46
+    }
+  ]
+}
