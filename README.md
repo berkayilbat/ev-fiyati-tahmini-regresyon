@@ -36,8 +36,8 @@ Amaç yalnızca en düşük hataya sahip modeli bulmak değil, aynı zamanda **M
 
 1. Depoyu bilgisayarınıza indirin ve proje klasörüne girin:
    ```bash
-   git clone <depo-adresi>
-   cd <proje-klasoru>
+   git clone https://github.com/berkayilbat/ev-fiyati-tahmini-regresyon.git
+   cd ev-fiyati-tahmini-regresyon
    ```
 2. Gerekli kütüphaneleri kurun:
    ```bash
