@@ -1,8 +1,3 @@
-"""
-Ev Fiyatı Tahmini (Regresyon) - California Housing
-Ders: BGP 215 Bulut Bilişim ve Yapay Zeka
-"""
-
 import json
 from pathlib import Path
 
@@ -19,7 +14,6 @@ from sklearn.model_selection import train_test_split
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
 
-# Sunumda canlı değişiklik yapılabilecek temel parametreler
 TEST_ORANI = 0.20
 RANDOM_STATE = 42
 RIDGE_ALPHA = 1.0
@@ -40,7 +34,6 @@ OZELLIK_ACIKLAMALARI = {
 
 
 def veriyi_hazirla():
-    """Veri setini yükler ve ortak eğitim/test ayrımını yapar."""
     veri = fetch_california_housing(as_frame=True)
     X, y = veri.data, veri.target
     X_train, X_test, y_train, y_test = train_test_split(
@@ -50,7 +43,6 @@ def veriyi_hazirla():
 
 
 def modelleri_egit_ve_karsilastir(X_train, X_test, y_train, y_test):
-    """3 regresyon modelini aynı veriyle eğitir ve MAE, RMSE, R² hesaplar."""
     modeller = {
         "Linear Regression": Pipeline([("scaler", StandardScaler()), ("model", LinearRegression())]),
         "Ridge Regression": Pipeline([("scaler", StandardScaler()), ("model", Ridge(alpha=RIDGE_ALPHA))]),
@@ -82,10 +74,8 @@ def modelleri_egit_ve_karsilastir(X_train, X_test, y_train, y_test):
 
 
 def ciktilari_kaydet(sonuc_df, en_etkili_df, y_test, en_iyi_tahmin, en_iyi_ad):
-    """Tabloları (CSV/MD/JSON) ve grafikleri (PNG) outputs/ klasörüne kaydeder."""
     CIKTI_KLASORU.mkdir(parents=True, exist_ok=True)
 
-    # 1. CSV, JSON ve Markdown tabloları
     sonuc_df.to_csv(CIKTI_KLASORU / "model_karsilastirma.csv", index=False, encoding="utf-8-sig")
     en_etkili_df.to_csv(CIKTI_KLASORU / "en_etkili_5_ozellik.csv", index=False, encoding="utf-8-sig")
 
@@ -107,7 +97,6 @@ def ciktilari_kaydet(sonuc_df, en_etkili_df, y_test, en_iyi_tahmin, en_iyi_ad):
     )
     (CIKTI_KLASORU / "model_karsilastirma.md").write_text(md_metni, encoding="utf-8")
 
-    # 2. Grafik 1: Gerçek vs. Tahmin Dağılım Grafiği
     plt.figure(figsize=(8, 6), dpi=150)
     plt.scatter(y_test * 100, en_iyi_tahmin * 100, alpha=0.35, s=18, color="#2563EB", label="Test Örnekleri")
     sinir = [float(y_test.min() * 100), float(y_test.max() * 100)]
@@ -121,7 +110,6 @@ def ciktilari_kaydet(sonuc_df, en_etkili_df, y_test, en_iyi_tahmin, en_iyi_ad):
     plt.savefig(CIKTI_KLASORU / "gercek_tahmin_grafigi.png", dpi=150)
     plt.close()
 
-    # 3. Grafik 2: En Etkili 5 Özellik
     sirali = en_etkili_df.iloc[::-1]
     plt.figure(figsize=(9, 5), dpi=150)
     plt.barh(sirali["Aciklama"], sirali["Yuzde (%)"], color="#2563EB", height=0.6)
@@ -132,7 +120,6 @@ def ciktilari_kaydet(sonuc_df, en_etkili_df, y_test, en_iyi_tahmin, en_iyi_ad):
     plt.savefig(CIKTI_KLASORU / "en_etkili_5_ozellik.png", dpi=150, bbox_inches="tight")
     plt.close()
 
-    # 4. Grafik 3: Modellerin Metrik Karşılaştırması
     fig, axes = plt.subplots(1, 2, figsize=(11, 4.8), dpi=150)
     x = np.arange(len(sonuc_df))
     axes[0].bar(x - 0.18, sonuc_df["MAE ($)"] / 1000, 0.35, label="MAE", color="#3B82F6")
