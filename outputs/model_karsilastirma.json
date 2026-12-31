@@ -1,33 +1,4 @@
 {
-  "veri_seti": "California Housing (scikit-learn)",
-  "parametreler": {
-    "test_orani": 0.2,
-    "random_state": 42,
-    "ridge_alpha": 1.0,
-    "rf_agac_sayisi": 100,
-    "rf_max_derinlik": null
-  },
-  "veri_ozeti": {
-    "toplam_ornek": 20640,
-    "ozellik_sayisi": 8,
-    "eksik_deger_sayisi": 0,
-    "ozellik_adlari": [
-      "MedInc",
-      "HouseAge",
-      "AveRooms",
-      "AveBedrms",
-      "Population",
-      "AveOccup",
-      "Latitude",
-      "Longitude"
-    ],
-    "hedef_ortalama_100k": 2.0686,
-    "hedef_min_100k": 0.15,
-    "hedef_max_100k": 5.0,
-    "egitim_ornek": 16512,
-    "test_ornek": 4128,
-    "test_orani": 0.2
-  },
   "en_iyi_model": "Random Forest",
   "model_sonuclari": [
     {
